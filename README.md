@@ -16,14 +16,13 @@ Karol Zwyrtek
 
 # 1.	Wymagania i funkcje systemu
 
-(np. lista wymagań, doprecyzowanie wymagań, ,np. historyjki użytkownika, np. przypadki użycia itp.,)
+Baza danych firmy produkującej i sprzedającej meble, stanowiacych wyposazenie pomieszczen wyposazonych w sprzet komputerowy. Produkty sa produkowany przez firme z czesci. Klient (zarówno firma jak i klient indywidualny) moze skladac zamowienia na produkty dostepne w magazynie, a takze na produkty aktualnie nie dostepne z oszacowanym czasem produkcji.
 
 # 2.	Baza danych
 
 ## Schemat bazy danych
 
-<img width="800" height="582" alt="image" src="https://github.com/user-attachments/assets/3fbf3661-0483-40ff-bfe7-805b70a9edd6" />
-
+<img width="870" height="651" alt="image" src="https://github.com/user-attachments/assets/27160615-caa7-47ed-a9fc-0a5561d05342" />
 
 ## Opis poszczególnych tabel
 
@@ -122,7 +121,7 @@ CREATE TABLE Products (
     UnitsInStock int  NOT NULL,
     UnitPrice money  NOT NULL,
     TimePerUnit bigint  NOT NULL,
-    CostPerUnit money  NOT NULL,
+    ProductionCostPerUnit money  NOT NULL,
     CONSTRAINT check8 CHECK (UnitsInStock >= 0),
     CONSTRAINT check9 CHECK (UnitPrice > 0),
     CONSTRAINT check10 CHECK (TimePerUnit > 0),
@@ -151,6 +150,7 @@ Tabela Parts podaje infromacje o części, na potrzeby tego projektu zakładamy,
 CREATE TABLE Parts (
     PartID int  NOT NULL,
     PartName varchar(128)  NOT NULL,
+    CostPerUnit money  NOT NULL,
     CONSTRAINT Parts_pk PRIMARY KEY  (PartID)
 );
 ```
@@ -224,7 +224,6 @@ CREATE TABLE Demands (
 ## Widoki
 
 ## Procedury/funkcje
-
 
 ## Triggery
 
