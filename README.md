@@ -16,7 +16,7 @@ Karol Zwyrtek
 
 # 1.	Wymagania i funkcje systemu
 
-Baza danych firmy produkującej i sprzedającej meble, stanowiących wyposażenie pomieszczeń wyposażonych w sprzęt komputerowy. Produkty sa produkowany przez firme z czesci. Klient (zarówno firma jak i klient indywidualny) moze składać zamówienia na produkty dostępne w magazynie, a także na produkty aktualnie niedostępne z oszacowanym czasem produkcji.
+Baza danych firmy produkującej i sprzedającej meble, stanowiące wyposażenie pomieszczeń wyposażonych w sprzęt komputerowy. Produkty są produkowane przez firmę z części. Klient (zarówno firma jak i klient indywidualny) może składać zamówienia na produkty dostępne w magazynie, a także na produkty aktualnie niedostępne z oszacowanym czasem produkcji. Zakładamy, że liczba posiadanych części jest nieograniczona (sposób dostawy części leży poza problematyką rozważanej bazy danych). Nowe produkty wytwarzane są na bieżąco. Gdy pojawia się zamówienie, sprawdzana jest dostępność produktów w magazynie. Jeżeli liczba danego produktu w zamówieniu przekracza stan magazynowy, sprawdzane są daty planowanej produkcji owego produktu i w ten sposób sprawdza się na kiedy zamówienie byłoby gotowe. Jeżeli natomiast liczba zamówionego produktu jest większa nawet niż łączna liczba owego produktu zaplanowana do produkcji, wówczas do planu dodawana jest odpowiednia liczba produktu. Skutkuje to przeciążeniem produkcji, zatem odbywa się to kosztem przesunięcia części zaplanowanej produkcji innych artykułów.
 
 # 2.	Baza danych
 
@@ -28,7 +28,7 @@ Baza danych firmy produkującej i sprzedającej meble, stanowiących wyposażeni
 
 **Customers**
 
-W tabeli Customers przechowywane są dane adresowe i kontaktowe klienów.
+W tabeli Customers przechowywane są dane adresowe i kontaktowe wszystkich klienów.
 
 ```sql
 CREATE TABLE Customers (
@@ -44,7 +44,7 @@ CREATE TABLE Customers (
 
 **Clients**
 
-Klienci mogą być klientami indywidualnymi albo firmamami. Jeśli mamy do czynienia z klientem indywidualnym to jego CustomerID pojawi się w tabeli Clients.
+Klienci mogą być klientami indywidualnymi albo firmamami. Jeśli mamy do czynienia z klientem indywidualnym to jego CustomerID pojawi się w tabeli Clients. <br> Klienci indywidualni dodatkowo posiadają imię i nazwisko.
 
 ```sql
 CREATE TABLE Clients (
@@ -57,7 +57,7 @@ CREATE TABLE Clients (
 
 **Companies**
 
-Jeśli klient nie jest klientem indywidualnym tylko firmą, to jego CustomerID pojawi się w tabeli Companies.
+Jeśli klient nie jest klientem indywidualnym tylko firmą, to jego CustomerID pojawi się w tabeli Companies. <br> Firmy dodatkowo posiadają nazwę firmy.
 
 ```sql
 CREATE TABLE Companies (
@@ -69,8 +69,7 @@ CREATE TABLE Companies (
 
 **Orders**
 
-Zamówienie może być składane przez klienta. Posiada pole RequiredDate, która określa ostateczny możliwy termin wysyłki. ShippedDate jest Nullem do mementu wysłania zamówienia. 
-
+Zamówienie może być składane przez klienta (Customers). Posiada pole RequiredDate, która określa ostateczny możliwy termin wysyłki. ShippedDate jest Nullem do mementu wysłania zamówienia.
 ```sql
 CREATE TABLE Orders (
     OrderID int  NOT NULL,
@@ -203,7 +202,7 @@ CREATE TABLE Productions (
 
 **Demands**
 
-Kiedy klient zamawia produkt, najpierw patrzymy na zapas w magazynie. Jeśli nie jesteśmy w stanie uzupełnić całego zamówienia z magazynu, patrząc do tabeli productions wyznaczamy datę kiedy będziemy mieli je skompletowane i przerzucamy te produkowane ilości z Productions do Demands. Problem pojawia się kiedy nawet w Productions nie mamy wystarczającej liczby produktu, wtedy tworzymy nowe pole w Demands z brakującą ilością. Jest to problem, ponieważ mamy wtedy nadwyżkę produkcyjną (łączny czas produkcji w tygodniu jest większy od ProductionTimePerWeek), więc musimy przesunąc na późniejszy termin część produkcji w Productions. Demands zawiera te zarezerwowane do konkretnego zamówienia produkcje.
+Kiedy klient zamawia produkt, najpierw patrzymy na zapas w magazynie. Jeśli nie jesteśmy w stanie uzupełnić całego zamówienia z magazynu, patrząc do tabeli Productions wyznaczamy datę kiedy będziemy mieli je skompletowane i przerzucamy te produkowane ilości z Productions do Demands. Problem pojawia się kiedy nawet w Productions nie mamy wystarczającej liczby produktu, wtedy tworzymy nowe pole w Demands z brakującą ilością. Jest to problem, ponieważ mamy wtedy nadwyżkę produkcyjną (łączny czas produkcji w tygodniu jest większy od ProductionTimePerWeek), więc musimy przesunąc na późniejszy termin część produkcji w Productions. Demands zawiera te zarezerwowane do konkretnego zamówienia produkcje.
 
 ```sql
 CREATE TABLE Demands (
