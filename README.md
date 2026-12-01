@@ -29,6 +29,8 @@ Karol Zwyrtek
 
 **Customers**
 
+W tabeli Customers przechowywane są dane adresowe i kontaktowe klienów.
+
 ```sql
 CREATE TABLE Customers (
     CustomerID int  NOT NULL,
@@ -43,6 +45,8 @@ CREATE TABLE Customers (
 
 **Clients**
 
+Klienci mogą być klientami indywidualnymi albo firmamami. Jeśli mamy do czynienia z klientem indywidualnym to jego CustomerID pojawi się w tabeli Clients.
+
 ```sql
 CREATE TABLE Clients (
     CustomerID int  NOT NULL,
@@ -54,6 +58,8 @@ CREATE TABLE Clients (
 
 **Companies**
 
+Jeśli klient nie jest klientem indywidualnym tylko firmą, to jego CustomerID pojawi się w tabeli Companies.
+
 ```sql
 CREATE TABLE Companies (
     CustomerID int  NOT NULL,
@@ -63,6 +69,8 @@ CREATE TABLE Companies (
 ```
 
 **Orders**
+
+Zamówienie może być składane przez klienta. Posiada pole RequiredDate, która określa ostateczny możliwy termin wysyłki. ShippedDate jest Nullem do mementu wysłania zamówienia. 
 
 ```sql
 CREATE TABLE Orders (
@@ -80,6 +88,8 @@ CREATE TABLE Orders (
 ```
 
 **OrderDetails**
+
+OrderDetails łączy zamówienia z produktami. Cześć ilóści zamawianego produktu może zostać pobrana bezpośrednio z magazynu. Pozostała część pobierana jest z tabeli Demands.
 
 ```sql
 CREATE TABLE OrderDetails (
@@ -102,6 +112,8 @@ CREATE TABLE OrderDetails (
 
 **Products**
 
+Tabela Products zawiera podstawowe informacje o produkcie, informacje o koszcie i czasie produkcji jednej sztuki oraz infromacje o liczbie sztuk w magazynie.
+
 ```sql
 CREATE TABLE Products (
     ProductID int  NOT NULL,
@@ -121,6 +133,8 @@ CREATE TABLE Products (
 
 **Categories**
 
+Kategorie powiane są z tabelą Products, dzięki tego każdy product należy do jakiejś kategorii np. biuro, szkoła, dom.
+
 ```sql
 CREATE TABLE Categories (
     CategoryID int  NOT NULL,
@@ -131,6 +145,8 @@ CREATE TABLE Categories (
 
 **Parts**
 
+Tabela Parts podaje infromacje o części, na potrzeby tego projektu zakładamy, że mamy do nich nieograniczony dostęp.
+
 ```sql
 CREATE TABLE Parts (
     PartID int  NOT NULL,
@@ -140,6 +156,8 @@ CREATE TABLE Parts (
 ```
 
 **ProductDetails**
+
+Tabela ProductDetails łączy Product z częściami, z których się składa. Dzięki tego rozwiązania możemy mieć jeden produkt składający się z wielu części.
 
 ```sql
 CREATE TABLE ProductDetails (
@@ -155,6 +173,8 @@ CREATE TABLE ProductDetails (
 
 **Factories**
 
+Tabela Factories przetrzymuje informacje o dostępnych dla nas fabrykach, z których każda ma własną moc przerobową wyrażoną w czasie na tydzień. Będziemy używać tylko jednej fabryki.
+
 ```sql
 CREATE TABLE Factories (
     FactoryID int  NOT NULL,
@@ -166,6 +186,8 @@ CREATE TABLE Factories (
 ```
 
 **Productions**
+
+W tabeli Productions zaplanowane jest, co jakiego dnia będzie produkowane i w jakiej ilości.
 
 ```sql
 CREATE TABLE Productions (
@@ -180,6 +202,8 @@ CREATE TABLE Productions (
 ```
 
 **Demands**
+
+Kiedy klient zamawia produkt, najpierw patrzymy na zapas w magazynie. Jeśli nie jesteśmy w stanie uzupełnić całego zamówienia z magazynu, patrząc do tabeli productions wyznaczamy datę kiedy będziemy mieli je skompletowane i przerzucamy te produkowane ilości z Productions do Demands. Problem pojawia się kiedy nawet w Productions nie mamy wystarczającej liczby produktu, wtedy tworzymy nowe pole w Demands z brakującą ilością. Jest to problem, ponieważ mamy wtedy nadwyżkę produkcyjną (łączny czas produkcji w tygodniu jest większy od ProductionTimePerWeek), więc musimy przesunąc na późniejszy termin część produkcji w Productions. Demands zawiera te zarezerwowane do konkretnego zamówienia produkcje.
 
 ```sql
 CREATE TABLE Demands (
@@ -197,35 +221,11 @@ CREATE TABLE Demands (
 
 # 3.  Widoki, procedury/funkcje, triggery 
 
-
 ## Widoki
-
-(dla każdego widoku należy wkleić kod polecenia definiującego widok wraz z komentarzem)
-
-```sql
-crete or alter view vw_abc 
-as
-select a from tab1
-```
-
 
 ## Procedury/funkcje
 
-(dla każdej procedury/funkcji należy wkleić kod polecenia definiującego procedurę wraz z komentarzem)
-
-```sql
--- ...
-```
 
 ## Triggery
 
-(dla każdego triggera należy wkleić kod polecenia definiującego trigger wraz z komentarzem)
-
-```sql
--- ...
-```
-
-
 # 4. Inne
-
-(informacja o sposobie wygenerowania danych, uprawnienia …)
