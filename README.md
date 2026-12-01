@@ -5,7 +5,7 @@
 
 dzień i godz zajęć: czw 18:30
 
-nr zespołu: (np. 1)
+nr zespołu: 6
 
 **Autorzy:**
 Karol Niedziela,
@@ -16,13 +16,13 @@ Karol Zwyrtek
 
 # 1.	Wymagania i funkcje systemu
 
-Baza danych firmy produkującej i sprzedającej meble, stanowiacych wyposazenie pomieszczen wyposazonych w sprzet komputerowy. Produkty sa produkowany przez firme z czesci. Klient (zarówno firma jak i klient indywidualny) moze skladac zamowienia na produkty dostepne w magazynie, a takze na produkty aktualnie nie dostepne z oszacowanym czasem produkcji.
+Baza danych firmy produkującej i sprzedającej meble, stanowiących wyposażenie pomieszczeń wyposażonych w sprzęt komputerowy. Produkty sa produkowany przez firme z czesci. Klient (zarówno firma jak i klient indywidualny) moze składać zamówienia na produkty dostępne w magazynie, a także na produkty aktualnie niedostępne z oszacowanym czasem produkcji.
 
 # 2.	Baza danych
 
 ## Schemat bazy danych
 
-<img width="870" height="651" alt="image" src="https://github.com/user-attachments/assets/27160615-caa7-47ed-a9fc-0a5561d05342" />
+<img width="870" height="651" alt="Schemat bazy danych" src="https://github.com/user-attachments/assets/27160615-caa7-47ed-a9fc-0a5561d05342" />
 
 ## Opis poszczególnych tabel
 
@@ -88,7 +88,7 @@ CREATE TABLE Orders (
 
 **OrderDetails**
 
-OrderDetails łączy zamówienia z produktami. Cześć ilóści zamawianego produktu może zostać pobrana bezpośrednio z magazynu. Pozostała część pobierana jest z tabeli Demands.
+OrderDetails łączy zamówienia z produktami. Część ilości zamawianego produktu może zostać pobrana bezpośrednio z magazynu. Pozostała część pobierana jest z tabeli Demands.
 
 ```sql
 CREATE TABLE OrderDetails (
@@ -132,7 +132,7 @@ CREATE TABLE Products (
 
 **Categories**
 
-Kategorie powiane są z tabelą Products, dzięki tego każdy product należy do jakiejś kategorii np. biuro, szkoła, dom.
+Kategorie powiązane są z tabelą Products, dzięki tego każdy product należy do jakiejś kategorii np. biuro, szkoła, dom.
 
 ```sql
 CREATE TABLE Categories (
@@ -157,7 +157,7 @@ CREATE TABLE Parts (
 
 **ProductDetails**
 
-Tabela ProductDetails łączy Product z częściami, z których się składa. Dzięki tego rozwiązania możemy mieć jeden produkt składający się z wielu części.
+Tabela ProductDetails łączy Product z częściami, z których się składa. Dzięki temu rozwiązaniu możemy mieć jeden produkt składający się z wielu części.
 
 ```sql
 CREATE TABLE ProductDetails (
