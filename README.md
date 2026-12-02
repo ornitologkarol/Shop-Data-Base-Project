@@ -3,9 +3,9 @@
 # Podstawy baz danych
 
 
-dzień i godz zajęć: czw 18:30
+Dzień i godz. zajęć: czw 18:30
 
-nr zespołu: 6
+Nr zespołu: 6
 
 **Autorzy:**
 Karol Niedziela,
@@ -16,7 +16,11 @@ Karol Zwyrtek
 
 # 1.	Wymagania i funkcje systemu
 
-Baza danych firmy produkującej i sprzedającej meble, stanowiące wyposażenie pomieszczeń wyposażonych w sprzęt komputerowy. Produkty są produkowane przez firmę z części. Klient (zarówno firma jak i klient indywidualny) może składać zamówienia na produkty dostępne w magazynie, a także na produkty aktualnie niedostępne z oszacowanym czasem produkcji. Zakładamy, że liczba posiadanych części jest nieograniczona (sposób dostawy części leży poza problematyką rozważanej bazy danych). Produkcja, bardziej niż przez liczbę dostępnych części, uwarunkowana jest przez moc przerobową (ProductionTimePerWeek). Nowe produkty wytwarzane są na bieżąco. Gdy pojawia się zamówienie, sprawdzana jest dostępność produktów w magazynie. Jeżeli liczba danego produktu w zamówieniu przekracza stan magazynowy, sprawdzane są daty planowanej produkcji owego produktu i w ten sposób sprawdza się na kiedy zamówienie byłoby gotowe. Jeżeli natomiast liczba zamówionego produktu jest większa nawet niż łączna liczba owego produktu zaplanowana do produkcji, wówczas do planu dodawana jest odpowiednia liczba produktu. Skutkuje to przeciążeniem produkcji, zatem odbywa się to kosztem przesunięcia części zaplanowanej produkcji innych artykułów. Szczegóły działania zawarte są w opisie tabeli **Demands**.
+Baza danych firmy produkującej i sprzedającej meble, stanowiące wyposażenie pomieszczeń ze sprzętem komputerowym. Produkty są produkowane przez firmę z części. Klient (zarówno firma, jak i klient indywidualny) może składać zamówienia na produkty dostępne w magazynie, a także na produkty aktualnie niedostępne, z oszacowanym czasem produkcji. Zakładamy, że liczba posiadanych części jest nieograniczona (sposób dostawy części leży poza problematyką rozważanej bazy danych). Produkcja, bardziej niż przez liczbę dostępnych części, uwarunkowana jest przez moc przerobową (ProductionTimePerWeek). Nowe produkty wytwarzane są na bieżąco. Gdy pojawia się zamówienie, sprawdzana jest dostępność produktów w magazynie. Jeżeli liczba danego produktu w zamówieniu przekracza stan magazynowy, sprawdzane są daty planowanej produkcji owego produktu i w ten sposób sprawdza się, na kiedy zamówienie byłoby gotowe. Jeżeli natomiast liczba zamówionego produktu jest większa nawet niż łączna liczba owego produktu zaplanowana do produkcji, wówczas do planu dodawana jest odpowiednia liczba sztuk produktu. Skutkuje to przeciążeniem produkcji, zatem odbywa się to kosztem przesunięcia części zaplanowanej produkcji innych artykułów. Szczegóły działania zawarte są w opisie tabeli Demands.
+
+Klienci indywidualni i firmy rozdzieleni są na dwie tabele (Clients, Companies). Wspólne informacje dla obu grup znajdują się w tabeli Customers.
+
+Koszt każdego produktu określony jest przez sumę kosztu wszystkich jego części, powiększoną o koszt produkcji. Dodatkowo każdy produkt ma określony czas produkcji. Suma czasów produkcji wszystkich produkowanych produktów (standardowo lub na zlecenie) w każdym tygodniu musi być mniejsza od tygodniowej mocy przerobowej zawartej w tabeli Factories.
 
 # 2.	Baza danych
 
@@ -44,7 +48,11 @@ CREATE TABLE Customers (
 
 **Clients**
 
-Klienci mogą być klientami indywidualnymi albo firmamami. Jeśli mamy do czynienia z klientem indywidualnym to jego CustomerID pojawi się w tabeli Clients. <br> Klienci indywidualni dodatkowo posiadają imię i nazwisko.
+Klienci mogą być klientami indywidualnymi albo firmami. Jeśli mamy do czynienia z klientem indywidualnym, to jego CustomerID pojawi się w tabeli Clients. 
+
+
+
+ Klienci indywidualni dodatkowo posiadają imię i nazwisko.
 
 ```sql
 CREATE TABLE Clients (
@@ -57,8 +65,11 @@ CREATE TABLE Clients (
 
 **Companies**
 
-Jeśli klient nie jest klientem indywidualnym tylko firmą, to jego CustomerID pojawi się w tabeli Companies. <br> Firmy dodatkowo posiadają nazwę firmy.
+Jeśli klient nie jest klientem indywidualnym, tylko firmą, to jego CustomerID pojawi się w tabeli Companies. 
 
+
+
+ Firmy dodatkowo posiadają nazwę firmy.
 ```sql
 CREATE TABLE Companies (
     CustomerID int  NOT NULL,
@@ -69,8 +80,8 @@ CREATE TABLE Companies (
 
 **Orders**
 
-Zamówienie może być składane przez klienta (Customers). Posiada pole RequiredDate, która określa ostateczny możliwy termin wysyłki. ShippedDate jest Nullem do momentu wysłania zamówienia.
-Tabela zawiera następujące informacje: data zamówienia (OrderDate), ostateczny możliwy termin wysyłki (RequiredDate), rzeczywistą datę wysyłki (ShippedDate), koszt wysyłki (Freight).
+Zamówienie może być składane przez klienta (Customers). Posiada pole RequiredDate, które określa ostateczny możliwy termin wysyłki. ShippedDate przyjmuje wartość NULL do momentu wysłania zamówienia.
+Tabela zawiera następujące informacje: datę zamówienia (OrderDate), ostateczny możliwy termin wysyłki (RequiredDate), rzeczywistą datę wysyłki (ShippedDate), koszt wysyłki (Freight).
 ```sql
 CREATE TABLE Orders (
     OrderID int  NOT NULL,
@@ -88,9 +99,12 @@ CREATE TABLE Orders (
 
 **OrderDetails**
 
-OrderDetails łączy zamówienia z produktami. Część ilości zamawianego produktu może zostać pobrana bezpośrednio z magazynu. Pozostała część pobierana jest z tabeli Demands. <br>
-Tabela zawiera inforacje o liczbie produktu pobranego z magazynu (FromStockQuantity), liczbie produktu który zlecono do produkcji (FromDemandsQuantity), cenę jednostkową (UnitPrice), <br>
-Wartość ewentualnego rabatu (Discount). 
+OrderDetails łączy zamówienia z produktami. Część zamawianego produktu może zostać pobrana bezpośrednio z magazynu. Pozostała część pobierana jest z tabeli Demands. 
+
+
+
+
+Tabela zawiera informacje o liczbie sztuk produktu pobranego z magazynu (FromStockQuantity), liczbie sztuk produktu, który zlecono do produkcji (FromDemandsQuantity), cenie jednostkowej (UnitPrice) oraz wartości ewentualnego rabatu (Discount).
 
 ```sql
 CREATE TABLE OrderDetails (
@@ -113,7 +127,8 @@ CREATE TABLE OrderDetails (
 
 **Products**
 
-Tabela Products zawiera podstawowe informacje o produkcie - nazwę, informację o koszcie produkcji (ProductionCostPerUnit) i czasie produkcji (TimePerUnit) jednej sztuki oraz infromację o liczbie sztuk w magazynie (UnitsInStock).
+
+Tabela Products zawiera podstawowe informacje o produkcie – nazwę, informację o koszcie produkcji (ProductionCostPerUnit) i czasie produkcji (TimePerUnit) jednej sztuki oraz informację o liczbie sztuk w magazynie (UnitsInStock).
 
 ```sql
 CREATE TABLE Products (
@@ -134,7 +149,8 @@ CREATE TABLE Products (
 
 **Categories**
 
-Kategorie powiązane są z tabelą Products, dzięki tego każdy product należy do jakiejś kategorii np. biuro, szkoła, dom.
+Kategorie powiązane są z tabelą Products, dzięki czemu każdy produkt należy do jakiejś kategorii, np. biuro, szkoła, dom.
+
 
 ```sql
 CREATE TABLE Categories (
@@ -146,7 +162,7 @@ CREATE TABLE Categories (
 
 **Parts**
 
-Tabela Parts podaje infromacje o części, na potrzeby tego projektu zakładamy, że mamy do nich nieograniczony dostęp.
+Tabela Parts podaje informacje o części – na potrzeby tego projektu zakładamy, że mamy do nich nieograniczony dostęp.
 
 ```sql
 CREATE TABLE Parts (
@@ -159,7 +175,8 @@ CREATE TABLE Parts (
 
 **ProductDetails**
 
-Tabela ProductDetails łączy Product z częściami, z których się składa. Dzięki temu rozwiązaniu możemy mieć jeden produkt składający się z wielu części.
+
+Tabela ProductDetails łączy produkty z częściami, z których się składają. Dzięki temu rozwiązaniu możemy mieć jeden produkt składający się z wielu części.
 
 ```sql
 CREATE TABLE ProductDetails (
@@ -189,7 +206,7 @@ CREATE TABLE Factories (
 
 **Productions**
 
-W tabeli Productions zaplanowane jest, co jakiego dnia będzie produkowane i w jakiej ilości.
+W tabeli Productions zaplanowane jest, co, jakiego dnia będzie produkowane i w jakiej ilości.
 
 ```sql
 CREATE TABLE Productions (
@@ -205,7 +222,7 @@ CREATE TABLE Productions (
 
 **Demands**
 
-Kiedy klient zamawia produkt, najpierw patrzymy na zapas w magazynie. Jeśli nie jesteśmy w stanie uzupełnić całego zamówienia z magazynu, patrząc do tabeli Productions wyznaczamy datę kiedy będziemy mieli je skompletowane i przerzucamy te produkowane ilości z Productions do Demands. Problem pojawia się kiedy nawet w Productions nie mamy wystarczającej liczby produktu, wtedy tworzymy nowe pole w Demands z brakującą ilością. Jest to problem, ponieważ mamy wtedy nadwyżkę produkcyjną (łączny czas produkcji w tygodniu jest większy od ProductionTimePerWeek), więc musimy przesunąc na późniejszy termin część produkcji w Productions. Demands zawiera te zarezerwowane do konkretnego zamówienia produkcje.
+Kiedy klient zamawia produkt, najpierw patrzymy na zapas w magazynie. Jeśli nie jesteśmy w stanie uzupełnić całego zamówienia z magazynu, patrząc do tabeli Productions, wyznaczamy datę, kiedy będziemy mieli je skompletowane, i przerzucamy te produkowane ilości z Productions do Demands. Problem pojawia się, kiedy nawet w Productions nie mamy wystarczającej liczby sztuk produktu – wtedy tworzymy nowe pole w Demands z brakującą liczbą. Jest to problem, ponieważ mamy wtedy nadwyżkę produkcyjną (łączny czas produkcji w tygodniu jest większy od ProductionTimePerWeek), więc musimy przesunąć na późniejszy termin część produkcji w Productions. Demands zawiera te zarezerwowane do konkretnego zamówienia produkcje.
 
 ```sql
 CREATE TABLE Demands (
