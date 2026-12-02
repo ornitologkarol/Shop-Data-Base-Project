@@ -34,7 +34,7 @@ Koszt każdego produktu określony jest przez sumę kosztu wszystkich jego czę�
 
 **Customers**
 
-W tabeli Customers przechowywane są dane adresowe i kontaktowe wszystkich klienów.
+W tabeli Customers przechowywane są dane adresowe i kontaktowe wszystkich klientów.
 
 ```sql
 CREATE TABLE Customers (
@@ -224,7 +224,7 @@ CREATE TABLE Productions (
 
 **Demands**
 
-Kiedy klient zamawia produkt, najpierw patrzymy na zapas w magazynie. Jeśli nie jesteśmy w stanie uzupełnić całego zamówienia z magazynu, patrząc do tabeli Productions, wyznaczamy datę, kiedy będziemy mieli je skompletowane, i przerzucamy te produkowane ilości z Productions do Demands. Problem pojawia się, kiedy nawet w Productions nie mamy wystarczającej liczby sztuk produktu – wtedy tworzymy nowe pole w Demands z brakującą liczbą. Jest to problem, ponieważ mamy wtedy nadwyżkę produkcyjną (łączny czas produkcji w tygodniu jest większy od ProductionTimePerWeek), więc musimy przesunąć na późniejszy termin część produkcji w Productions. Demands zawiera te zarezerwowane do konkretnego zamówienia produkcje.
+Kiedy klient zamawia produkt, najpierw patrzymy na zapas w magazynie. Jeśli nie jesteśmy w stanie uzupełnić całego zamówienia z magazynu, patrząc do tabeli Productions, wyznaczamy datę, kiedy będziemy mieli je skompletowane, i przerzucamy te produkowane ilości z Productions do Demands. Problem pojawia się, kiedy nawet w Productions nie mamy wystarczającej liczby sztuk produktu – wtedy tworzymy nowy rekord w Demands z brakującą liczbą. Jest to problem, ponieważ mamy wtedy nadwyżkę produkcyjną (łączny czas produkcji w tygodniu jest większy od ProductionTimePerWeek), więc musimy przesunąć na późniejszy termin część produkcji w Productions. Demands zawiera te zarezerwowane do konkretnego zamówienia produkcje.
 
 ```sql
 CREATE TABLE Demands (
