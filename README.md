@@ -16,7 +16,7 @@ Karol Zwyrtek
 
 # 1.	Wymagania i funkcje systemu
 
-Baza danych firmy produkującej i sprzedającej meble, stanowiące wyposażenie pomieszczeń wyposażonych w sprzęt komputerowy. Produkty są produkowane przez firmę z części. Klient (zarówno firma jak i klient indywidualny) może składać zamówienia na produkty dostępne w magazynie, a także na produkty aktualnie niedostępne z oszacowanym czasem produkcji. Zakładamy, że liczba posiadanych części jest nieograniczona (sposób dostawy części leży poza problematyką rozważanej bazy danych). Nowe produkty wytwarzane są na bieżąco. Gdy pojawia się zamówienie, sprawdzana jest dostępność produktów w magazynie. Jeżeli liczba danego produktu w zamówieniu przekracza stan magazynowy, sprawdzane są daty planowanej produkcji owego produktu i w ten sposób sprawdza się na kiedy zamówienie byłoby gotowe. Jeżeli natomiast liczba zamówionego produktu jest większa nawet niż łączna liczba owego produktu zaplanowana do produkcji, wówczas do planu dodawana jest odpowiednia liczba produktu. Skutkuje to przeciążeniem produkcji, zatem odbywa się to kosztem przesunięcia części zaplanowanej produkcji innych artykułów.
+Baza danych firmy produkującej i sprzedającej meble, stanowiące wyposażenie pomieszczeń wyposażonych w sprzęt komputerowy. Produkty są produkowane przez firmę z części. Klient (zarówno firma jak i klient indywidualny) może składać zamówienia na produkty dostępne w magazynie, a także na produkty aktualnie niedostępne z oszacowanym czasem produkcji. Zakładamy, że liczba posiadanych części jest nieograniczona (sposób dostawy części leży poza problematyką rozważanej bazy danych). Produkcja, bardziej niż przez liczbę dostępnych części, uwarunkowana jest przez moc przerobową (ProductionTimePerWeek). Nowe produkty wytwarzane są na bieżąco. Gdy pojawia się zamówienie, sprawdzana jest dostępność produktów w magazynie. Jeżeli liczba danego produktu w zamówieniu przekracza stan magazynowy, sprawdzane są daty planowanej produkcji owego produktu i w ten sposób sprawdza się na kiedy zamówienie byłoby gotowe. Jeżeli natomiast liczba zamówionego produktu jest większa nawet niż łączna liczba owego produktu zaplanowana do produkcji, wówczas do planu dodawana jest odpowiednia liczba produktu. Skutkuje to przeciążeniem produkcji, zatem odbywa się to kosztem przesunięcia części zaplanowanej produkcji innych artykułów. Szczegóły działania zawarte są w opisie tabeli **Demands**.
 
 # 2.	Baza danych
 
@@ -69,7 +69,8 @@ CREATE TABLE Companies (
 
 **Orders**
 
-Zamówienie może być składane przez klienta (Customers). Posiada pole RequiredDate, która określa ostateczny możliwy termin wysyłki. ShippedDate jest Nullem do mementu wysłania zamówienia.
+Zamówienie może być składane przez klienta (Customers). Posiada pole RequiredDate, która określa ostateczny możliwy termin wysyłki. ShippedDate jest Nullem do momentu wysłania zamówienia.
+Tabela zawiera następujące informacje: data zamówienia (OrderDate), ostateczny możliwy termin wysyłki (RequiredDate), rzeczywistą datę wysyłki (ShippedDate), koszt wysyłki (Freight).
 ```sql
 CREATE TABLE Orders (
     OrderID int  NOT NULL,
@@ -87,7 +88,9 @@ CREATE TABLE Orders (
 
 **OrderDetails**
 
-OrderDetails łączy zamówienia z produktami. Część ilości zamawianego produktu może zostać pobrana bezpośrednio z magazynu. Pozostała część pobierana jest z tabeli Demands.
+OrderDetails łączy zamówienia z produktami. Część ilości zamawianego produktu może zostać pobrana bezpośrednio z magazynu. Pozostała część pobierana jest z tabeli Demands. <br>
+Tabela zawiera inforacje o liczbie produktu pobranego z magazynu (FromStockQuantity), liczbie produktu który zlecono do produkcji (FromDemandsQuantity), cenę jednostkową (UnitPrice), <br>
+Wartość ewentualnego rabatu (Discount). 
 
 ```sql
 CREATE TABLE OrderDetails (
@@ -110,7 +113,7 @@ CREATE TABLE OrderDetails (
 
 **Products**
 
-Tabela Products zawiera podstawowe informacje o produkcie, informacje o koszcie i czasie produkcji jednej sztuki oraz infromacje o liczbie sztuk w magazynie.
+Tabela Products zawiera podstawowe informacje o produkcie - nazwę, informację o koszcie produkcji (ProductionCostPerUnit) i czasie produkcji (TimePerUnit) jednej sztuki oraz infromację o liczbie sztuk w magazynie (UnitsInStock).
 
 ```sql
 CREATE TABLE Products (
