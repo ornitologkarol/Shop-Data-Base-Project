@@ -3,14 +3,16 @@
 # Podstawy baz danych
 
 
-dzień i godz zajęć: czw 18:30
+Dzień i godzina zajęć: czw 18:30
 
-nr zespołu: 6
+Numer Zespołu: 6
 
-**Autorzy:**
-Karol Niedziela,
-Jakub Strzałkowski,
-Karol Zwyrtek
+**Autorzy:** <br>
+Karol Niedziela, <br>
+Jakub Strzałkowski, <br>
+Karol Zwyrtek <br>
+
+<a href='https://github.com/ornitologkarol/Shop-Data-Base-Project'>Repozytorium na GitHub</a>
 
 --- 
 
